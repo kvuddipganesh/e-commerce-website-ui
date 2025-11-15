@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .registration-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            margin: auto;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .input-group input, 
+        .input-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .input-group input:focus, 
+        .input-group select:focus {
+            border-color: #007BFF;
+            outline: none;
+        }
+
+        .error {
+            color: red;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .invalid {
+            border-color: red;
+        }
+
+        .btn {
+            width: 48%;
+            padding: 10px;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+        .btn-submit {
+            background-color: #007BFF;
+        }
+
+        .btn-submit:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-reset {
+            background-color: #dc3545;
+        }
+
+        .btn-reset:hover {
+            background-color: #c82333;
+        }
+    </style>
+
+    <script>
+        function validateRegistration(event) {
+            const username = document.getElementById("regUsername");
+            const email = document.getElementById("regEmail");
+            const password = document.getElementById("regPassword");
+            const confirmPassword = document.getElementById("regConfirmPassword");
+            const gender = document.getElementById("regGender");
+            const dob = document.getElementById("regDOB");
+            let isValid = true;
+
+            // Clear previous errors
+            document.querySelectorAll(".error").forEach(error => error.textContent = "");
+
+            // Username validation
+            if (username.value.trim() === "") {
+                username.classList.add("invalid");
+                document.getElementById("regUsernameError").textContent = "Username is required.";
+                isValid = false;
+            } else {
+                username.classList.remove("invalid");
+            }
+
+            // Email validation
+            if (!email.value.includes("@") || !email.value.includes(".")) {
+                email.classList.add("invalid");
+                document.getElementById("regEmailError").textContent = "Please enter a valid email address.";
+                isValid = false;
+            } else {
+                email.classList.remove("invalid");
+            }
+
+            // Password validation
+            if (password.value.length < 6) {
+                password.classList.add("invalid");
+                document.getElementById("regPasswordError").textContent = "Password must be at least 6 characters long.";
+                isValid = false;
+            } else {
+                password.classList.remove("invalid");
+            }
+
+            // Confirm password validation
+            if (password.value !== confirmPassword.value) {
+                confirmPassword.classList.add("invalid");
+                document.getElementById("regConfirmPasswordError").textContent = "Passwords do not match.";
+                isValid = false;
+            } else {
+                confirmPassword.classList.remove("invalid");
+            }
+
+            // Gender validation
+            if (gender.value === "none") {
+                gender.classList.add("invalid");
+                document.getElementById("regGenderError").textContent = "Please select your gender.";
+                isValid = false;
+            } else {
+                gender.classList.remove("invalid");
+            }
+
+            // Age validation (18+ years old)
+            const today = new Date();
+            const dobDate = new Date(dob.value);
+            const ageLimitDate = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+
+            if (dob.value === "" || dobDate > ageLimitDate) {
+                dob.classList.add("invalid");
+                document.getElementById("regDOBError").textContent = "You must be at least 18 years old.";
+                isValid = false;
+            } else {
+                dob.classList.remove("invalid");
+            }
+
+            if (!isValid) {
+                event.preventDefault();
+                return false;
+            }
+
+            return true;
+        }
+
+        function resetForm() {
+            document.querySelectorAll(".error").forEach(error => error.textContent = "");
+            document.querySelectorAll(".invalid").forEach(field => field.classList.remove("invalid"));
+        }
+    </script>
+</head>
+<body>
+    <div class="registration-container">
+        <h1>Registration Form</h1>
+        <form action="connect.php" method="post" onsubmit="return validateRegistration(event)">
+            <div class="input-group">
+                <label for="regUsername">Username:</label>
+                <input type="text" id="regUsername" name="username" required />
+                <div id="regUsernameError" class="error"></div>
+            </div>
+
+            <div class="input-group">
+                <label for="regEmail">Email:</label>
+                <input type="email" id="regEmail" name="email" required />
+                <div id="regEmailError" class="error"></div>
+            </div>
+
+            <div class="input-group">
+                <label for="regPassword">Password:</label>
+                <input type="password" id="regPassword" name="password" required />
+                <div id="regPasswordError" class="error"></div>
+            </div>
+
+            <div class="input-group">
+                <label for="regConfirmPassword">Confirm Password:</label>
+                <input type="password" id="regConfirmPassword" name="confirmPassword" required />
+                <div id="regConfirmPasswordError" class="error"></div>
+            </div>
+
+            <div class="input-group">
+                <label for="regGender">Gender:</label>
+                <select id="regGender" name="gender" required>
+                    <option value="none">Select Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                </select>
+                <div id="regGenderError" class="error"></div>
+            </div>
+
+            <div class="input-group">
+                <label for="regDOB">Date of Birth:</label>
+                <input type="date" id="regDOB" name="dob" required />
+                <div id="regDOBError" class="error"></div>
+            </div>
+
+            <button type="submit" class="btn btn-submit">Register</button>
+            <button type="reset" class="btn btn-reset" onclick="resetForm()">Reset</button>
+            <p class="signup-link">Already Created? <a href="login_form.html">Log In</a></p>
+        </form>
+    </div>
+</body>
+</html>

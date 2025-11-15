@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #f4f4f4;
+        }
+
+        .login-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 350px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 10px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #218838;
+        }
+
+        .reset-btn {
+            background: #dc3545;
+        }
+
+        .reset-btn:hover {
+            background: #c82333;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .invalid {
+            border: 1px solid red;
+        }
+    </style>
+
+    <script>
+        function validateLogin(event) {
+            const username = document.getElementById("loginUsername");
+            const password = document.getElementById("loginPassword");
+            const loginError = document.getElementById("loginError");
+            let isValid = true;
+
+            loginError.textContent = "";
+
+            if (username.value.trim() === "") {
+                username.classList.add("invalid");
+                loginError.textContent = "Username is required.";
+                isValid = false;
+            } else {
+                username.classList.remove("invalid");
+            }
+
+            if (password.value.trim() === "") {
+                password.classList.add("invalid");
+                loginError.textContent = "Password is required.";
+                isValid = false;
+            } else {
+                password.classList.remove("invalid");
+            }
+
+            if (!isValid) {
+                event.preventDefault();
+                return false;
+            }
+
+            alert("Login successful!");
+            window.location.href = "shop.html"; // Redirect to shop page
+            return false;
+        }
+
+        function resetForm() {
+            document.getElementById("loginError").textContent = "";
+            document.getElementById("loginUsername").classList.remove("invalid");
+            document.getElementById("loginPassword").classList.remove("invalid");
+            alert("Form reset!");
+        }
+    </script>
+</head>
+<body>
+    <div class="login-container">
+        <h1>Login Page</h1>
+        <form action="index.html" method="POST" onsubmit="return validateLogin(event)">
+            <div class="input-group">
+                <label for="loginUsername">Username:</label>
+                <input type="text" id="loginUsername" name="username" required />
+            </div>
+            <div class="input-group">
+                <label for="loginPassword">Password:</label>
+                <input type="password" id="loginPassword" name="password" required />
+            </div>
+            <div id="loginError" class="error"></div>
+            <button type="submit" class="btn">Login</button>
+            <button type="reset" class="btn reset-btn" onclick="resetForm()">Reset</button>
+            <p class="signup-link">Don't have an account? <a href="Registration Form.html">Register now </a></p>
+        </form>
+    </div>
+</body>
+</html>
